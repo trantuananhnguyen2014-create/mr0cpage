@@ -1,0 +1,371 @@
+<title>mr0cpage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* Layout: single-column centered stack, full-bleed dark, monospace accent grid */
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --fg: #e8e8f0;
+  --fg2: #8888aa;
+  --accent: #7c3aed;
+  --accent2: #a855f7;
+  --glow: rgba(124,58,237,0.18);
+  --border: rgba(255,255,255,0.07);
+  --card: rgba(255,255,255,0.03);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f0eeff;
+    --bg2: #e4dfff;
+    --fg: #0d0b1a;
+    --fg2: #5a547a;
+    --accent: #6d28d9;
+    --accent2: #7c3aed;
+    --glow: rgba(109,40,217,0.12);
+    --border: rgba(0,0,0,0.08);
+    --card: rgba(0,0,0,0.03);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f0eeff;
+  --bg2: #e4dfff;
+  --fg: #0d0b1a;
+  --fg2: #5a547a;
+  --accent: #6d28d9;
+  --accent2: #7c3aed;
+  --glow: rgba(109,40,217,0.12);
+  --border: rgba(0,0,0,0.08);
+  --card: rgba(0,0,0,0.03);
+  color-scheme: light;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100%;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* grid bg */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 0 auto;
+  padding-block: 72px 60px;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  box-shadow: 0 0 40px var(--glow), 0 0 80px var(--glow);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent2);
+  opacity: 0.4;
+}
+
+.handle {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent2);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--fg);
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+.bio {
+  font-size: 0.95rem;
+  color: var(--fg2);
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+/* STATUS */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fg2);
+  margin-top: 18px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* LINKS */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: var(--fg);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  cursor: pointer;
+}
+
+.link-item:hover {
+  border-color: rgba(124,58,237,0.4);
+  background: rgba(124,58,237,0.06);
+  transform: translateY(-1px);
+}
+
+.link-item:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
+.link-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.link-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.link-label {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.link-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--fg2);
+  margin-top: 1px;
+}
+
+.link-arrow {
+  color: var(--fg2);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  transition: transform 0.12s, color 0.12s;
+}
+
+.link-item:hover .link-arrow {
+  transform: translateX(3px);
+  color: var(--accent2);
+}
+
+/* SECTION LABEL */
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--fg2);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 44px;
+}
+
+.skill-tag {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg2);
+}
+
+.skill-tag.hot {
+  border-color: rgba(124,58,237,0.3);
+  color: var(--accent2);
+  background: rgba(124,58,237,0.06);
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--fg2);
+  opacity: 0.5;
+}
+
+@media (max-width: 480px) {
+  .wrap { padding-block: 52px 48px; }
+  .name { font-size: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+  .link-item { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="avatar">mr0c</div>
+    <div class="handle">@mr0cpage</div>
+    <h1 class="name">mr0c</h1>
+    <p class="bio">Code. Chess. Chaos. Building things that shouldn't exist.</p>
+    <div class="status">
+      <span class="dot"></span>
+      online — available
+    </div>
+  </div>
+
+  <p class="section-label">// links</p>
+  <div class="links">
+    <a class="link-item" href="https://github.com" target="_blank" rel="noopener">
+      <span class="link-icon">⌥</span>
+      <span class="link-meta">
+        <span class="link-label">GitHub</span>
+        <span class="link-sub">github.com/mr0c</span>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-item" href="https://discord.com" target="_blank" rel="noopener">
+      <span class="link-icon">◈</span>
+      <span class="link-meta">
+        <span class="link-label">Discord</span>
+        <span class="link-sub">mr0c#0000</span>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-item" href="https://beacons.ai/mr0cpage" target="_blank" rel="noopener">
+      <span class="link-icon">◉</span>
+      <span class="link-meta">
+        <span class="link-label">Beacons</span>
+        <span class="link-sub">beacons.ai/mr0cpage</span>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-item" href="https://t.me" target="_blank" rel="noopener">
+      <span class="link-icon">⋯</span>
+      <span class="link-meta">
+        <span class="link-label">Telegram</span>
+        <span class="link-sub">t.me/mr0c</span>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>
+  </div>
+
+  <p class="section-label">// stack</p>
+  <div class="skills">
+    <span class="skill-tag hot">JavaScript</span>
+    <span class="skill-tag hot">Tampermonkey</span>
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">Android/Termux</span>
+    <span class="skill-tag">Reverse Eng.</span>
+    <span class="skill-tag">Chess</span>
+    <span class="skill-tag">C++</span>
+    <span class="skill-tag hot">Kiwi Browser</span>
+  </div>
+
+  <div class="footer">mr0cpage.void · built in silence</div>
+</div>
